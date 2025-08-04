@@ -1,0 +1,36 @@
+local iconSize = F_PREFIX_SIZE:GetIconButtonSize(ICON_SIZE_42)
+local inset = iconSize + 5
+function CreateLootingMessageWindow(id, parent)
+  local chatWindow = UIParent:CreateWidget("message", id, parent)
+  chatWindow.style:SetAlign(ALIGN_BOTTOM_LEFT)
+  chatWindow.style:SetSnap(true)
+  chatWindow.style:SetShadow(false)
+  chatWindow:SetInset(inset, 0, 0, 2)
+  chatWindow:SetMaxLines(1)
+  chatWindow.style:SetFont(FONT_PATH.SUB, FONT_SIZE.XLARGE)
+  return chatWindow
+end
+addedItemWindow = CreateLootingMessageWindow("addedItemWindow", systemLayerParent)
+addedItemWindow:SetExtent(500, F_LAYOUT.CalcDontApplyUIScale(iconSize))
+addedItemWindow:AddAnchor("TOP", "UIParent", 0, 80)
+addedItemWindow:EnablePick(false)
+addedItemWindow:Show(false)
+local bg = CreateContentBackground(addedItemWindow, "TYPE8", "black")
+addedItemWindow.bg = bg
+local itemSlot = CreateIconButton("icon", addedItemWindow)
+itemSlot:EnablePick(false)
+addedItemWindow.itemSlot = itemSlot
+local itemName = addedItemWindow:CreateChildWidget("textbox", "itemName", 0, true)
+itemName:Show(true)
+itemName:SetExtent(500, FONT_SIZE.XLARGE)
+itemName.style:SetSnap(true)
+itemName.style:SetAlign(ALIGN_LEFT)
+itemName.style:SetFont(FONT_PATH.SUB, FONT_SIZE.XLARGE)
+function addedItemWindow:ResetPosition()
+  itemSlot:RemoveAllAnchors()
+  itemSlot:SetExtent(iconSize, iconSize)
+  itemSlot:AddAnchor("LEFT", self, 0, 0)
+  itemName:RemoveAllAnchors()
+  itemName:AddAnchor("TOPLEFT", self, inset, 0)
+end
+addedItemWindow:ResetPosition()

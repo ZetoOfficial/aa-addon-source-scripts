@@ -1,0 +1,15 @@
+function CreateNotifyWindow(id, parent)
+  local chatWindow = UIParent:CreateWidget("message", id, parent)
+  chatWindow.style:SetSnap(true)
+  chatWindow.style:SetShadow(true)
+  chatWindow.style:SetFontSize(FONT_SIZE.LARGE)
+  chatWindow.style:SetColorByKey("notify_message")
+  chatWindow:SetTimeVisible(3)
+  chatWindow:SetMaxLines(1)
+  return chatWindow
+end
+notifyWindow = CreateNotifyWindow("notifyWindow", systemLayerParent)
+notifyWindow:SetExtent(UIParent:GetScreenWidth(), GetMessageWidgetHeight(notifyWindow))
+notifyWindow:AddAnchor("TOP", "UIParent", "TOP", 0, 170)
+notifyWindow:Show(true)
+notifyWindow:EnablePick(false)

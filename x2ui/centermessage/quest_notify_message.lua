@@ -1,0 +1,16 @@
+function CreateQuestNotifyWindow(id, parent)
+  local chatWindow = UIParent:CreateWidget("message", id, parent)
+  chatWindow.style:SetSnap(true)
+  chatWindow.style:SetShadow(true)
+  chatWindow:SetLineSpace(TEXTBOX_LINE_SPACE.MIDDLE)
+  chatWindow.style:SetFontSize(FONT_SIZE.LARGE)
+  chatWindow.style:SetColorByKey("quest_message")
+  chatWindow:SetTimeVisible(3)
+  chatWindow:SetMaxLines(2)
+  return chatWindow
+end
+quest_notifyWindow = CreateQuestNotifyWindow("quest_notifyWindow", systemLayerParent)
+quest_notifyWindow:SetExtent(UIParent:GetScreenWidth(), 50)
+quest_notifyWindow:AddAnchor("TOP", "UIParent", "TOP", 0, 250)
+quest_notifyWindow:Show(true)
+quest_notifyWindow:EnablePick(false)
